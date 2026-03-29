@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Top Tup Game - Tempat Top Up Game Terpercaya!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background-color: #1a1a2e;
+            color: white;
+        }
+
+        /* Navbar */
+        nav {
+            background-color: #16213e;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #00f5d4;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 2rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #00f5d4;
+        }
+
+        .user-area {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: none; /* Sembunyikan sampai login */
+        }
+
+        #google-login-btn {
+            background-color: #4285F4;
+            color: white;
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        #google-login-btn:hover {
+            background-color: #3367D6;
+        }
+
+        #logout-btn {
+            background-color: #ff4757;
+            color: white;
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+            display: none; /* Sembunyikan sampai login */
+        }
+
+        #logout-btn:hover {
+            background-color: #e03140;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 80vh;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 5%;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #00f5d4;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            max-width: 800px;
+        }
+
+        .btn {
+            background-color: #00f5d4;
+            color: #1a1a2e;
+            padding: 0.8rem 2rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #00d8b6;
+        }
+
+        /* Game List Section */
+        .game-list {
+            padding: 3rem 5%;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #00f5d4;
+        }
+
+        .games {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .game-card {
+            background-color: #16213e;
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.2);
+            transition: transform 0.3s;
+        }
+
+        .game-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .game-card img {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 1rem;
+            border-radius: 50%;
+        }
+
+        /* Restricted Section */
+        .restricted {
+            background-color: #16213e;
+            padding: 2rem;
+            border-radius: 10px;
+            max-width: 800px;
+            margin: 0 auto 3rem auto;
+            text-align: center;
+            display: none; /* Tampilkan hanya setelah login */
+        }
+
+        /* Footer */
+        footer {
+            background-color: #16213e;
+            padding: 2rem 5%;
+            text-align: center;
+            border-top: 2px solid #00f5d4;
+        }
+
+        /* Responsif */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .user-area {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav>
+        <div class="logo">TOP TUP GAME</div>
+        <div class="nav-links">
+            <a href="#home">Beranda</a>
+            <a href="#games">Game</a>
+            <a href="#about">Tentang Kami</a>
+            <a href="#contact">Kontak</a>
+        </div>
+        <div class="user-area">
+            <img id="user-avatar" class="user-avatar" alt="Avatar Pengguna">
+            <span id="user-name" style="display: none;"></span>
+            <button id="google-login-btn">Login dengan Google</button>
+            <button id="logout-btn">Keluar</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <h1>Top Up Game Murah & Cepat</h1>
+        <p>Dapatkan diamond, ucapan, dan item game favoritmu dengan proses cepat, harga terjangkau, danjamin aman!</p>
+        <a href="#games" class="btn">Lihat Game</a>
+    </section>
+
+    <!-- Bagian Hanya Bisa Diakses Setelah Login -->
+    <section class="restricted" id="user-dashboard">
+        <h2 class="section-title">Dashboard Pengguna</h2>
+        <p>Selamat datang, <span id="dashboard-name"></span>!</p>
+        <p>Kamu bisa melihat riwayat transaksi dan melanjutkan top up game favoritmu.</p>
+        <a href="#games" class="btn">Lanjutkan Top Up</a>
+    </section>
+
+    <!-- Game List Section -->
+    <section class="game-list" id="games">
+        <h2 class="section-title">Game Populer</h2>
+        <div class="games">
+            <div class="game-card">
+                <img src="https://upload.wikimedia.org/wikipedia/id/thumb/7/74/Mobile_Legends_Bang_Bang_Logo.png/220px-Mobile_Legends_Bang_Bang_Logo.png" alt="Mobile Legends">
+                <h3>Mobile Legends</h3>
+                <p>Top Up Diamond ML Murah & Cepat</p>
+                <button class="btn game-topup-btn" onclick="checkLogin()">Pilih Nominal</button>
+            </div>
+            <div class="game-card">
+                <img src="https://upload.wikimedia.org/wikipedia/id/thumb/9/9b/Free_Fire_Logo.png/220px-Free_Fire_Logo.png" alt="Free Fire">
+                <h3>Free Fire</h3>
+                <p>Top Up Diamond FF Harga Terbaik</p>
+                <button class="btn game-topup-btn" onclick="checkLogin()">Pilih Nominal</button>
+            </div>
+            <div class="game-card">
+                <img src="https://upload.wikimedia.org/wikipedia/en/thumb/3/36/Genshin_Impact_logo.png/220px-Genshin_Impact_logo.png" alt="Genshin Impact">
+                <h3>Genshin Impact</h3>
+                <p>Top Up Primogem & Genesis Crystal</p>
+                <button class="btn game-topup-btn" onclick="checkLogin()">Pilih Nominal</button>
+            </div>
+            <div class="game-card">
+                <img src="https://upload.wikimedia.org/wikipedia/id/thumb/8/85/PUBG_Mobile_Logo.png/220px-PUBG_Mobile_Logo.png" alt="PUBG Mobile">
+                <h3>PUBG Mobile</h3>
+                <p>Top Up UC PUBG Murah</p>
+                <button class="btn game-topup-btn" onclick="checkLogin()">Pilih Nominal</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="about">
+        <p>&copy; 2026 Top Tup Game. Semua Hak Dilindungi.</p>
+        <p>Hubungi kami: support@toptupgame.id | WA: 0812-XXXX-XXXX</p>
+    </footer>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+
+    <script>
+        // Konfigurasi Firebase (GANTI DENGAN KONFIGURASI KAMU SENDIRI!)
+        const firebaseConfig = {
+            apiKey: "YOUR_API_KEY",
+            authDomain: "YOUR_AUTH_DOMAIN",
+            projectId: "YOUR_PROJECT_ID",
+            storageBucket: "YOUR_STORAGE_BUCKET",
+            messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+            appId: "YOUR_APP_ID"
+        };
+
+        // Inisialisasi Firebase
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+        const provider = new firebase.auth.GoogleAuthProvider();
+
+        // Elemen DOM
+        const loginBtn = document.getElementById('google-login-btn');
+        const logoutBtn = document.getElementById('logout-btn');
+        const userAvatar = document.getElementById('user-avatar');
+        const userName = document.getElementById('user-name');
+        const dashboardName = document.getElementById('dashboard-name');
+        const userDashboard = document.getElementById('user-dashboard');
+
+        // Fungsi Login dengan Google
+        loginBtn.addEventListener('click', () => {
+            auth.signInWithPopup(provider)
+                .then((result) => {
+                    const user = result.user;
+                    tampilkanDataPengguna(user);
+                    alert(`Selamat datang, ${user.displayName}!`);
+                })
+                .catch((error) => {
+                    console.error("Error login:", error);
+                    alert("Gagal melakukan login. Silakan coba lagi.");
+                });
+        });
+
+        // Fungsi Logout
+        logoutBtn.addEventListener('click', () => {
+            auth.signOut()
+                .then(() => {
+                    sembunyikanDataPengguna();
+                    alert("Berhasil keluar dari akun.");
+                })
+                .catch((error) => {
+                    console.error("Error logout:", error);
+                    alert("Gagal keluar dari akun.");
+                });
+        });
+
+        // Fungsi Tampilkan Data Pengguna
+        function tampilkanDataPengguna(user) {
+            userName.textContent = user.displayName;
+            dashboardName.textContent = user.displayName;
+            userAvatar.src = user.photoURL;
+            
+            loginBtn.style.display = 'none';
+            logoutBtn.style.display = 'inline-block';
+            userAvatar.style.display = 'inline-block';
+            userName.style.display = 'inline';
+            userDashboard.style.display = 'block';
+        }
+
+        // Fungsi Sembunyikan Data Pengguna
+        function sembunyikanDataPengguna() {
+            loginBtn.style.display = 'inline-block';
+            logoutBtn.style.display = 'none';
+            userAvatar.style.display = 'none';
+            userName.style.display = 'none';
+            userDashboard.style.display = 'none';
+        }
+
+        // Cek Status Login Saat Halaman Dimuat
+        auth.onAuthStateChanged((user) => {
+            if (user) {
+                tampilkanDataPengguna(user);
+            } else {
+                sembunyikanDataPengguna();
+            }
+        });
+
+        // Cek Login Sebelum Melakukan Top Up
+        function checkLogin() {
+            const user = auth.currentUser;
+            if (!user) {
+                alert("Silakan login terlebih dahulu untuk melakukan top up!");
+                loginBtn.click(); // Buka popup login secara otomatis
+            } else {
+                alert("Arahkan ke halaman pilihan nominal...");
+                // Tambahkan kode untuk mengarahkan ke halaman top up di sini
+            }
+        }
+
+        // Efek Scroll Halus
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
